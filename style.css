@@ -1,0 +1,147 @@
+body {
+  font-family: 'Roboto', Arial, sans-serif;
+  font-size: calc(15px + 0.390625vw);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  margin: 10px;
+}
+
+.container { padding: 14px; }
+@media (min-width:600px) { .container { padding: 20px; } }
+@media (min-width:900px) { .container { padding: 24px; } }
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg:#fff; --text:#111; --header:#f9f9f9;
+    --border:rgba(128,128,128,0.15);
+    --hover: linear-gradient(to top, #dfe9f3 0%, white 100%);
+  }
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#111; --text:#eee; --header:#222;
+    --border:rgba(255,255,255,0.1);
+    --hover: rgba(211,47,47,0.1);
+  }
+}
+
+/* Kotak utama (produk) */
+.card-box {
+  display:flex; 
+  flex-wrap:wrap;
+  border:1px solid #ddd; 
+  border-radius:10px;
+  background:linear-gradient(135deg, #fafafa, #f5f5f5);
+  overflow:hidden; 
+  box-shadow:0 3px 8px rgba(0,0,0,0.08);
+  margin-bottom:5px;
+}
+.card-box .image-box {
+  flex:1 1 180px; 
+  min-width:160px; 
+  background:#fff; 
+  display:flex; 
+  align-items:center; 
+  justify-content:center; 
+  border-right:1px solid #eee;
+}
+.card-box .image-box img {
+  max-width:95%; 
+  height:auto; 
+  border-radius:12px; 
+  box-shadow:0 4px 10px rgba(0,0,0,0.15);
+}
+.card-box .info-box {
+  flex:2 1 250px; 
+  padding:14px;
+}
+.card-box .info-box h1 {
+  margin:0 0 12px 0; 
+  font-size:1.35rem; 
+  font-weight:700; 
+  color:#DD4124;
+}
+
+/* Accordion */
+.accordion {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  margin-top:5px;
+}
+.accordion summary {
+  background: var(--header);
+  padding: 12px;
+  font-weight: bold;
+  font-size: 1.063rem;
+  color: #DD4124;
+  cursor: pointer;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 6px;
+}
+.accordion summary::-webkit-details-marker { display: none; }
+
+/* Table styling */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+}
+td {
+  padding: 6px 10px; 
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  transition: background 0.2s;
+}
+tr:last-child td { border-bottom: none; }
+td:first-child {
+  font-weight: bold;
+  font-size: 0.875rem;
+  width: 28%;
+  color: #707070; 
+}
+td:not(:first-child) {
+  font-weight: normal;
+  font-size: 0.875rem;
+  width: 72%;
+  color: #636363;
+}
+tr:hover td { background: var(--hover); }
+
+/* Expandable */
+.tech-details {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+.expand-tech.open .tech-details { max-height: 500px; }
+.exp-label {
+  float: right;
+  font-size: 0.75rem;
+  color: #888;
+  cursor: pointer;
+}
+.expand-tech { position: relative; }
+
+/* Disclaimer */
+.disclaimer-text {
+  font-size: 0.813rem;
+  color: #666;
+  padding: 8px 10px;
+  border-top: 1px solid var(--border);
+  background: #fafafa;
+  margin-top:5px !important;
+}
+.disclaimer-text a {
+  color: #888;
+  text-decoration: none;
+  font-size: 0.75rem;
+}
+.disclaimer-text a:hover {
+  color: #555;
+  text-decoration: underline;
+}
